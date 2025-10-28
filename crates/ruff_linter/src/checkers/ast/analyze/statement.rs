@@ -341,6 +341,9 @@ pub(crate) fn statement(stmt: &Stmt, checker: &mut Checker) {
             if checker.is_rule_enabled(Rule::Airflow3Removal) {
                 airflow::rules::airflow_3_removal_function_def(checker, function_def);
             }
+            if checker.is_rule_enabled(Rule::KubernetesProviderBreakingChanges) {
+                airflow::rules::kubernetes_provider_changes_function_def(checker, function_def);
+            }
             if checker.is_rule_enabled(Rule::NonPEP695GenericFunction) {
                 pyupgrade::rules::non_pep695_generic_function(checker, function_def);
             }
@@ -776,8 +779,8 @@ pub(crate) fn statement(stmt: &Stmt, checker: &mut Checker) {
                 flake8_tidy_imports::rules::banned_module_level_imports(checker, stmt);
             }
 
-            if checker.is_rule_enabled(Rule::PytestIncorrectPytestImport) {
-                flake8_pytest_style::rules::import_from(checker, stmt, module, level);
+            if checker.is_rule_enabled(Rule::KubernetesProviderBreakingChanges) {
+                airflow::rules::kubernetes_provider_changes_import_from(checker, import_from);
             }
             if checker.source_type.is_stub() {
                 if checker.is_rule_enabled(Rule::FutureAnnotationsInStub) {

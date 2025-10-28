@@ -263,6 +263,9 @@ pub(crate) fn expression(expr: &Expr, checker: &Checker) {
                     if checker.is_rule_enabled(Rule::Airflow3SuggestedToMoveToProvider) {
                         airflow::rules::suggested_to_move_to_provider_in_3(checker, expr);
                     }
+                    if checker.is_rule_enabled(Rule::KubernetesProviderBreakingChanges) {
+                        airflow::rules::kubernetes_provider_changes_expr(checker, expr);
+                    }
                     if checker.any_rule_enabled(&[
                         Rule::SuspiciousPickleUsage,
                         Rule::SuspiciousMarshalUsage,
@@ -487,6 +490,9 @@ pub(crate) fn expression(expr: &Expr, checker: &Checker) {
             }
             if checker.is_rule_enabled(Rule::Airflow3SuggestedToMoveToProvider) {
                 airflow::rules::suggested_to_move_to_provider_in_3(checker, expr);
+            }
+            if checker.is_rule_enabled(Rule::KubernetesProviderBreakingChanges) {
+                airflow::rules::kubernetes_provider_changes_expr(checker, expr);
             }
         }
         Expr::Call(
@@ -1270,6 +1276,9 @@ pub(crate) fn expression(expr: &Expr, checker: &Checker) {
             }
             if checker.is_rule_enabled(Rule::Airflow3SuggestedUpdate) {
                 airflow::rules::airflow_3_0_suggested_update_expr(checker, expr);
+            }
+            if checker.is_rule_enabled(Rule::KubernetesProviderBreakingChanges) {
+                airflow::rules::kubernetes_provider_changes_expr(checker, expr);
             }
             if checker.is_rule_enabled(Rule::UnnecessaryCastToInt) {
                 ruff::rules::unnecessary_cast_to_int(checker, call);

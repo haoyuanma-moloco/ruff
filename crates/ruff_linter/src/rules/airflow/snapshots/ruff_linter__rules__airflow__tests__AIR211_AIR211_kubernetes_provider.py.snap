@@ -1,0 +1,138 @@
+---
+source: crates/ruff_linter/src/rules/airflow/mod.rs
+assertion_line: 62
+---
+AIR211 [*] `airflow.providers.cncf.kubernetes.operators.kubernetes_pod.KubernetesPodOperator` is deprecated in Kubernetes provider 10.8
+ --> AIR211_kubernetes_provider.py:4:72
+  |
+3 | # Test import from legacy module
+4 | from airflow.providers.cncf.kubernetes.operators.kubernetes_pod import KubernetesPodOperator
+  |                                                                        ^^^^^^^^^^^^^^^^^^^^^
+  |
+help: Use `KubernetesPodOperator` from `airflow.providers.cncf.kubernetes.operators.pod` instead
+1 | # Test cases for Kubernetes provider breaking changes (10.8 upgrade)
+2 | 
+3 | # Test import from legacy module
+  - from airflow.providers.cncf.kubernetes.operators.kubernetes_pod import KubernetesPodOperator
+4 + from airflow.providers.cncf.kubernetes.operators.pod import KubernetesPodOperator
+5 | 
+6 | 
+7 | task = KubernetesPodOperator(
+
+AIR211 `airflow.providers.cncf.kubernetes.operators.kubernetes_pod.KubernetesPodOperator` is deprecated in Kubernetes provider 10.8
+ --> AIR211_kubernetes_provider.py:7:8
+  |
+7 | task = KubernetesPodOperator(
+  |        ^^^^^^^^^^^^^^^^^^^^^
+8 |     name="example",
+9 |     is_delete_operator_pod=True,
+  |
+help: Use `KubernetesPodOperator` from `airflow.providers.cncf.kubernetes.operators.pod` instead
+
+AIR211 [*] `is_delete_operator_pod` is deprecated in Kubernetes provider 10.8
+  --> AIR211_kubernetes_provider.py:9:5
+   |
+ 7 | task = KubernetesPodOperator(
+ 8 |     name="example",
+ 9 |     is_delete_operator_pod=True,
+   |     ^^^^^^^^^^^^^^^^^^^^^^
+10 | )
+   |
+help: Use `on_finish_action="delete_pod"` instead
+6  | 
+7  | task = KubernetesPodOperator(
+8  |     name="example",
+   -     is_delete_operator_pod=True,
+9  +     on_finish_action="delete_pod",
+10 | )
+11 | 
+12 | # Test legacy parameter usage
+
+AIR211 `airflow.providers.cncf.kubernetes.operators.kubernetes_pod.KubernetesPodOperator` is deprecated in Kubernetes provider 10.8
+  --> AIR211_kubernetes_provider.py:13:14
+   |
+12 | # Test legacy parameter usage
+13 | task_false = KubernetesPodOperator(
+   |              ^^^^^^^^^^^^^^^^^^^^^
+14 |     name="example",
+15 |     is_delete_operator_pod=False,
+   |
+help: Use `KubernetesPodOperator` from `airflow.providers.cncf.kubernetes.operators.pod` instead
+
+AIR211 [*] `is_delete_operator_pod` is deprecated in Kubernetes provider 10.8
+  --> AIR211_kubernetes_provider.py:15:5
+   |
+13 | task_false = KubernetesPodOperator(
+14 |     name="example",
+15 |     is_delete_operator_pod=False,
+   |     ^^^^^^^^^^^^^^^^^^^^^^
+16 | )
+   |
+help: Use `on_finish_action="keep_pod"` instead
+12 | # Test legacy parameter usage
+13 | task_false = KubernetesPodOperator(
+14 |     name="example",
+   -     is_delete_operator_pod=False,
+15 +     on_finish_action="keep_pod",
+16 | )
+17 | 
+18 | # Test with variable
+
+AIR211 `airflow.providers.cncf.kubernetes.operators.kubernetes_pod.KubernetesPodOperator` is deprecated in Kubernetes provider 10.8
+  --> AIR211_kubernetes_provider.py:20:12
+   |
+18 | # Test with variable
+19 | delete_pod = True
+20 | task_var = KubernetesPodOperator(
+   |            ^^^^^^^^^^^^^^^^^^^^^
+21 |     name="example",
+22 |     is_delete_operator_pod=delete_pod,
+   |
+help: Use `KubernetesPodOperator` from `airflow.providers.cncf.kubernetes.operators.pod` instead
+
+AIR211 `is_delete_operator_pod` is deprecated in Kubernetes provider 10.8
+  --> AIR211_kubernetes_provider.py:22:5
+   |
+20 | task_var = KubernetesPodOperator(
+21 |     name="example",
+22 |     is_delete_operator_pod=delete_pod,
+   |     ^^^^^^^^^^^^^^^^^^^^^^
+23 | )
+   |
+help: Use `on_finish_action` with `"delete_pod"` (for True) or `"keep_pod"` (for False) instead
+
+AIR211 [*] `is_delete_operator_pod` is deprecated in Kubernetes provider 10.8
+  --> AIR211_kubernetes_provider.py:31:5
+   |
+29 | task_new_module = PodOp(
+30 |     name="example",
+31 |     is_delete_operator_pod=True,
+   |     ^^^^^^^^^^^^^^^^^^^^^^
+32 | )
+   |
+help: Use `on_finish_action="delete_pod"` instead
+28 | # Should still flag the parameter
+29 | task_new_module = PodOp(
+30 |     name="example",
+   -     is_delete_operator_pod=True,
+31 +     on_finish_action="delete_pod",
+32 | )
+33 | 
+34 | from moloco.operators.gke_pod import build_k8s_pod_operator
+
+AIR211 [*] `is_delete_operator_pod` is deprecated in Kubernetes provider 10.8
+  --> AIR211_kubernetes_provider.py:39:5
+   |
+37 | factory_task = build_k8s_pod_operator(
+38 |     name="factory_example",
+39 |     is_delete_operator_pod=True,
+   |     ^^^^^^^^^^^^^^^^^^^^^^
+40 | )
+   |
+help: Use `on_finish_action="delete_pod"` instead
+36 | 
+37 | factory_task = build_k8s_pod_operator(
+38 |     name="factory_example",
+   -     is_delete_operator_pod=True,
+39 +     on_finish_action="delete_pod",
+40 | )
